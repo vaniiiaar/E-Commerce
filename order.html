@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Summary</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <h2 class="logo">Ringkasan Pesanan</h2>
+</header>
+
+<div class="cart-container" id="summary"></div>
+
+<button class="checkout-btn" onclick="window.location.href='payment.html'">
+    Bayar Sekarang
+</button>
+
+
+<script>
+    let order = JSON.parse(localStorage.getItem("order"));
+
+    if (!order) {
+        document.getElementById("summary").innerHTML = "<p>Tidak ada pesanan.</p>";
+    } else {
+        let html = `
+            <h3>Data Pembeli</h3>
+            <p><strong>Nama:</strong> ${order.nama}</p>
+            <p><strong>Alamat:</strong> ${order.alamat}</p>
+            <p><strong>Telepon:</strong> ${order.telp}</p>
+
+            <h3>Produk Dibeli</h3>
+        `;
+
+        order.cart.forEach(item => {
+            html += `
+                <div class="cart-item">
+                    <img src="${item.img}" class="cart-img">
+                    <div class="cart-info">
+                        <h4>${item.name}</h4>
+                        <p>Qty: ${item.qty}</p>
+                        <p>Rp ${(item.price * item.qty).toLocaleString()}</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        html += `
+            <h3>Total Pembayaran</h3>
+            <h2>Rp ${order.total.toLocaleString()}</h2>
+        `;
+
+        document.getElementById("summary").innerHTML = html;
+    }
+</script>
+
+</body>
+</html>

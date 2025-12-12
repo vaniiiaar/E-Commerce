@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesanan Berhasil</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <h2 class="logo">Pesanan Berhasil</h2>
+</header>
+
+<div class="cart-container" style="text-align:center; padding:40px;">
+    
+    <i class="fa-solid fa-circle-check" 
+       style="font-size:70px; color:#28a745; margin-bottom:20px;"></i>
+
+    <h2>Terima kasih!</h2>
+    <p>Pesanan Anda telah berhasil diproses.</p>
+
+    <p id="bukti-info" style="margin-top:10px; font-size:15px; color:#555;"></p>
+
+    <button class="checkout-btn" onclick="window.location.href='index.html'">
+        <i class="fa-solid fa-house"></i> Kembali ke Beranda
+    </button>
+
+</div>
+
+<script>
+    const proof = localStorage.getItem("paymentProof");
+
+    if (proof) {
+        document.getElementById("bukti-info").innerText =
+            "Bukti pembayaran berhasil dikirim.";
+    }
+</script>
+
+</body>
+</html>

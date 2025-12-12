@@ -1,42 +1,34 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mini E-Commerce</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toko Produk</title>
+
+    <!-- FONT AWESOME WAJIB -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header>
-    <h1>Mini E-Commerce</h1>
-    <div class="cart-icon" onclick="toggleCart()">🛒 <span id="cart-count">0</span></div>
-  </header>
 
-  <main>
-    <section class="products">
-      <h2>Produk</h2>
-      <div id="product-list" class="product-list"></div>
-    </section>
+<header class="header">
+    <h2 class="logo">NIKE STORE</h2>
 
-    <aside id="cart" class="cart hidden">
-      <h3>Keranjang</h3>
-      <ul id="cart-items"></ul>
-      <p><strong>Total:</strong> Rp <span id="total-price">0</span></p>
+    <div class="cart-icon" onclick="window.location.href='cart.html'">
+        <i class="fa-solid fa-cart-shopping cart-icon-img"></i>
+        <span id="cart-count" class="cart-badge">0</span>
+    </div>
+</header>
 
-      <form id="checkout-form">
-        <h4>Checkout</h4>
-        <input type="text" id="name" placeholder="Nama lengkap" required />
-        <input type="text" id="address" placeholder="Alamat" required />
-        <input type="tel" id="phone" placeholder="No. HP" required />
-        <button type="submit">Buat Pesanan</button>
-      </form>
+<section class="product-grid" id="product-list"></section>
 
-      <button id="clear-cart-btn">Hapus Semua</button>
-    </aside>
-  </main>
+<script src="script.js"></script>
 
-  <!-- Firebase + App (module) -->
-  <script type="module" src="app.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>

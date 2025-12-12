@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <h2 class="logo">Keranjang Belanja</h2>
+</header>
+
+<div class="cart-container">
+    <h3>Daftar Belanja</h3>
+
+    <div id="cart-items"></div>
+
+    <!-- KOSONGKAN KERANJANG -->
+    <button class="clear-cart-btn" onclick="clearCart()">
+        <i class="fa-solid fa-trash"></i> Kosongkan Keranjang
+    </button>
+
+    <h3>Data Pemesan</h3>
+
+    <form id="checkout-form" class="checkout-form">
+        <label>Nama Lengkap</label>
+        <input type="text" id="nama" required>
+
+        <label>Alamat</label>
+        <textarea id="alamat" rows="3" required></textarea>
+
+        <label>No. Telepon</label>
+        <input type="text" id="telp" required>
+
+        <button type="submit" class="checkout-btn">
+            <i class="fa-solid fa-bag-shopping"></i> Checkout
+        </button>
+    </form>
+</div>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+    // ================= RENDER KERANJANG =================
+    function loadCart() {
+        let box = document.getElementById("cart-items");
+        box.innerHTML = "";
+
+        if (cart.length === 0) {
+            box.innerHTML = "<p>Keranjang kosong.</p>";
+            return;
+        }
+
+        cart.forEach((item, index) => {
+            box.innerHTML += `
+                <div class="cart-item">
+                    <img src="${item.img}" class="cart-img">
+
+                    <div class="cart-info">
+                        <h4>${item.name}</h4>
+                        <p>Rp ${item.price.toLocaleString()}</p>
+
+                        <div class="qty-box">
+                            <button onclick="changeQty(${index}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button onclick="changeQty(${index}, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    loadCart();
+
+    // ================= UPDATE QUANTITY =================
+    function changeQty(i, val) {
+        cart[i].qty += val;
+
+        if (cart[i].qty <= 0) cart.splice(i, 1);
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        loadCart();
+    }
+
+    // ================= KOSONGKAN KERANJANG =================
+    function clearCart() {
+        cart = [];
+        localStorage.removeItem("cart");
+        loadCart();
+        alert("Keranjang berhasil dikosongkan!");
+    }
+
+    // ================= CHECKOUT =================
+    document.getElementById("checkout-form").addEventListener("submit", function(e){
+        e.preventDefault();
+
+        let orderData = {
+            nama: document.getElementById("nama").value,
+            alamat: document.getElementById("alamat").value,
+            telp: document.getElementById("telp").value,
+            cart: cart,
+            total: cart.reduce((a,b) => a + (b.price * b.qty), 0)
+        };
+
+        localStorage.setItem("order", JSON.stringify(orderData));
+        localStorage.removeItem("cart");
+
+        window.location.href = "order.html";
+    });
+</script>
+
+</body>
+</html>

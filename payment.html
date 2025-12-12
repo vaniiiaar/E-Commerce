@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <h2 class="logo">Pembayaran</h2>
+</header>
+
+<div class="cart-container">
+
+    <h3>Metode Pembayaran</h3>
+
+    <div class="payment-box">
+
+        <p>Silakan lakukan pembayaran ke Virtual Account berikut:</p>
+
+        <div class="va-box">
+            <h2>8899 1234 5678 9012</h2>
+            <small>Virtual Account - BNI</small>
+        </div>
+
+        <br><br>
+
+        <h3>Upload Bukti Pembayaran</h3>
+
+        <input type="file" id="buktiBayar" accept="image/*" class="upload-input">
+
+        <p style="font-size:13px; color:#777;">
+            *Upload foto bukti transfer (jpg, png)
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+    // Jika user upload bukti → langsung redirect
+    document.getElementById("buktiBayar").addEventListener("change", function(){
+        if (this.files.length > 0) {
+            // Simpan nama file sebagai penanda pembayaran
+            localStorage.setItem("paymentProof", this.files[0].name);
+
+            // Redirect otomatis
+            window.location.href = "succes.html";
+        }
+    });
+</script>
+
+<style>
+.payment-box {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.va-box {
+    background: #f2f2f2;
+    padding: 14px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.upload-input {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    width: 100%;
+    cursor: pointer;
+}
+</style>
+
+</body>
+</html>
