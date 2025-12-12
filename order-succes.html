@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemesanan Berhasil</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding: 40px;
+      background: #fafafa;
+    }
+    .box {
+      background: white;
+      padding: 25px;
+      max-width: 400px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #4CAF50;
+      margin-bottom: 10px;
+    }
+    .order-info {
+      text-align: left;
+      margin-top: 15px;
+      font-size: 15px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #4CAF50;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>Pesanan Berhasil! 🎉</h1>
+    <p>Terima kasih sudah berbelanja!</p>
+
+    <div class="order-info">
+      <p><strong>Nama:</strong> <span id="name"></span></p>
+      <p><strong>Alamat:</strong> <span id="address"></span></p>
+      <p><strong>No HP:</strong> <span id="phone"></span></p>
+      <p><strong>Total:</strong> Rp <span id="total"></span></p>
+    </div>
+
+    <button onclick="window.location.href='index.html'">
+      Kembali ke Halaman Utama
+    </button>
+  </div>
+
+  <script>
+    document.getElementById("name").textContent = localStorage.getItem("order_name");
+    document.getElementById("address").textContent = localStorage.getItem("order_address");
+    document.getElementById("phone").textContent = localStorage.getItem("order_phone");
+    document.getElementById("total").textContent = localStorage.getItem("order_total");
+
+    // hapus data checkout setelah ditampilkan
+    localStorage.removeItem("order_name");
+    localStorage.removeItem("order_address");
+    localStorage.removeItem("order_phone");
+    localStorage.removeItem("order_total");
+  </script>
+
+</body>
+</html>
